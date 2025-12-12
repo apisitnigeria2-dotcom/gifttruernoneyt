@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ออนไลน์ *** - ส่งซองทรูมันนี่ให้คุณ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .illustration {
+            margin-bottom: 30px;
+        }
+        
+        .illustration img {
+            max-width: 300px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        input[type="tel"], input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            letter-spacing: 1px;
+        }
+        
+        input[type="tel"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #ff8c00;
+        }
+        
+        input[type="tel"]::placeholder, input[type="password"]::placeholder {
+            color: #666666;
+        }
+        
+        .links {
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .links a {
+            color: #4a9eff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #ff6b35 0%, #f7931a 100%);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            background: #2a2a2a;
+            border-radius: 12px;
+            border: 2px solid #ff6b35;
+            margin-top: 20px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3a3a3a;
+        }
+
+        .admin-header h2 {
+            color: #ff6b35;
+            font-size: 24px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #ff4444;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #cc0000;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #f7931a;
+        }
+
+        .stat-card .label {
+            color: #888888;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .value {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .captured-list {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .captured-list h3 {
+            margin-bottom: 15px;
+            color: #f7931a;
+        }
+
+        .captured-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #2a2a2a;
+            border-radius: 5px;
+            border-left: 3px solid #ff6b35;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .captured-item .info {
+            flex: 1;
+        }
+
+        .captured-item .time {
+            color: #888888;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .captured-item .phone {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            padding: 8px 15px;
+            background: #ff4444;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #cc0000;
+        }
+
+        .clear-all-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff4444;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .clear-all-btn:hover {
+            background: #cc0000;
+        }
+
+        .admin-login {
+            display: none;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #3a3a3a;
+        }
+
+        .admin-login input {
+            width: 150px;
+            padding: 8px;
+            margin-right: 5px;
+            background: #1a1a1a;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .admin-login button {
+            padding: 8px 15px;
+            background: #ff6b35;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #888888;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login (Hidden by default, press Ctrl+Shift+A to show) -->
+    <div class="admin-login" id="adminLogin">
+        <input type="password" id="adminPassword" placeholder="Admin Password">
+        <button onclick="adminLogin()">Login</button>
+    </div>
+
+
+
+    <!-- Main Form -->
+    <div class="container" id="mainForm">
+        <div class="illustration">
+            <svg width="300" height="300" viewBox="0 0 300 300">
+                <!-- Person illustration -->
+                <ellipse cx="150" cy="260" rx="80" ry="15" fill="#333"/>
+                <rect x="120" y="180" width="60" height="80" rx="5" fill="#ff8c00"/>
+                <circle cx="150" cy="100" r="40" fill="#d4a574"/>
+                <path d="M 110 100 Q 110 60, 150 60 Q 190 60, 190 100 L 190 130 Q 190 140, 180 140 L 120 140 Q 110 140, 110 130 Z" fill="#8b4513"/>
+                <circle cx="135" cy="95" r="5" fill="#000"/>
+                <circle cx="165" cy="95" r="5" fill="#000"/>
+                <path d="M 140 110 Q 150 115, 160 110" stroke="#000" stroke-width="2" fill="none"/>
+                
+                <!-- Coins -->
+                <circle cx="130" cy="220" r="20" fill="#f7931a"/>
+                <text x="130" y="228" text-anchor="middle" fill="#fff" font-size="20">₿</text>
+                <circle cx="170" cy="230" r="20" fill="#f7931a"/>
+                <text x="170" y="238" text-anchor="middle" fill="#fff" font-size="20">₿</text>
+                <circle cx="150" cy="240" r="20" fill="#f7931a"/>
+                <text x="150" y="248" text-anchor="middle" fill="#fff" font-size="20">₿</text>
+                
+                <!-- Phone with heart -->
+                <rect x="60" y="80" width="40" height="70" rx="5" fill="#fff" stroke="#333" stroke-width="2"/>
+                <circle cx="80" cy="160" r="5" fill="#333"/>
+                <circle cx="50" cy="50" r="20" fill="#ff4444"/>
+                <path d="M 50 45 L 55 55 L 50 52 L 45 55 Z" fill="#fff"/>
+                
+                <!-- Bitcoin symbol -->
+                <circle cx="230" cy="80" r="30" fill="#f7931a"/>
+                <text x="230" y="95" text-anchor="middle" fill="#fff" font-size="35" font-weight="bold">₿</text>
+            </svg>
+        </div>
+        
+        <h1>ออนไลน์ ***</h1>
+        <p class="subtitle">ส่งซองทรูมันนี่ให้คุณ</p>
+        
+        <div class="form-group">
+            <label for="phone">กรอกเบอร์โทรศัพท์เพื่อรับซอง</label>
+            <input type="tel" id="phone" placeholder="08x-xxx-xxxx" maxlength="12">
+        </div>
+        
+        <div class="links">
+            <span>หากคุณยังไม่มีบัญชีทรูมันนี่ 
+                <a href="#">สมัครสมาชิกที่นี่</a>
+            </span>
+            <br><br>
+            <a href="#">ดูรายละเอียดซอง</a>
+        </div>
+        
+        <button class="submit-btn" onclick="submitPhone()">รับซองเลย</button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>📊 Admin Dashboard (CTF Demo)</h2>
+            <button class="logout-btn" onclick="adminLogout()">Logout</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="label">เบอร์ที่บันทึกทั้งหมด</div>
+                <div class="value" id="totalCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">บันทึกล่าสุด</div>
+                <div class="value" id="latestTime">-</div>
+            </div>
+        </div>
+
+        <div class="captured-list">
+            <h3>📋 รายการเบอร์ที่ถูกบันทึก</h3>
+            <div id="phoneList"></div>
+            <button class="clear-all-btn" onclick="clearAllData()">🗑️ ลบข้อมูลทั้งหมด</button>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = 'admin123'; // เปลี่ยนรหัสผ่านได้ที่นี่
+        let isAdminMode = false;
+
+        // Keyboard shortcut to show admin login (Ctrl+Shift+A)
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                const adminLogin = document.getElementById('adminLogin');
+                adminLogin.style.display = adminLogin.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+
+        // Admin login
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                isAdminMode = true;
+                document.getElementById('mainForm').style.display = 'none';
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminLogin').style.display = 'none';
+                loadAdminData();
+            } else {
+                alert('❌ รหัสผ่านไม่ถูกต้อง!');
+            }
+        }
+
+        // Admin logout
+        function adminLogout() {
+            isAdminMode = false;
+            document.getElementById('mainForm').style.display = 'block';
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        // Submit phone number
+        async function submitPhone() {
+            const phoneInput = document.getElementById('phone');
+            const phone = phoneInput.value.trim();
+            
+            if (!phone) {
+                alert('กรุณากรอกเบอร์โทรศัพท์');
+                return;
+            }
+            
+            // Save phone number with timestamp (no validation)
+            const timestamp = new Date().toISOString();
+            const displayTime = new Date().toLocaleString('th-TH');
+            
+            try {
+                // Get existing data
+                let existingData = [];
+                try {
+                    const result = await window.storage.get('captured_phones', true);
+                    if (result && result.value) {
+                        existingData = JSON.parse(result.value);
+                    }
+                } catch (e) {
+                    console.log('No existing data');
+                }
+                
+                // Add new phone
+                existingData.push({
+                    phone: phone,
+                    timestamp: timestamp,
+                    displayTime: displayTime
+                });
+                
+                // Save to storage
+                await window.storage.set('captured_phones', JSON.stringify(existingData), true);
+                
+                console.log('Saved successfully:', phone);
+                
+                // Clear input silently
+                phoneInput.value = '';
+                
+            } catch (error) {
+                console.error('Error saving phone:', error);
+                // Still clear input even if save fails
+                phoneInput.value = '';
+            }
+        }
+
+        // Get stored phones from storage
+        async function getStoredPhones() {
+            try {
+                const result = await window.storage.get('captured_phones', true);
+                if (result && result.value) {
+                    return JSON.parse(result.value);
+                }
+            } catch (error) {
+                console.log('No existing data or error:', error);
+            }
+            return [];
+        }
+
+        // Load admin data
+        async function loadAdminData() {
+            const phones = await getStoredPhones();
+            const phoneListDiv = document.getElementById('phoneList');
+            
+            // Update stats
+            document.getElementById('totalCount').textContent = phones.length;
+            
+            if (phones.length > 0) {
+                const latest = phones[phones.length - 1];
+                const latestDate = new Date(latest.timestamp);
+                document.getElementById('latestTime').textContent = latestDate.toLocaleTimeString('th-TH', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+            
+            // Display phone list
+            if (phones.length === 0) {
+                phoneListDiv.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <text x="50" y="60" text-anchor="middle" font-size="40">📵</text>
+                        </svg>
+                        <p>ยังไม่มีข้อมูลที่บันทึก</p>
+                    </div>
+                `;
+            } else {
+                phoneListDiv.innerHTML = '';
+                phones.reverse().forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'captured-item';
+                    itemDiv.innerHTML = `
+                        <div class="info">
+                            <div class="time">🕐 ${item.displayTime}</div>
+                            <div class="phone">📱 ${item.phone}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deletePhone(${phones.length - 1 - index})">ลบ</button>
+                    `;
+                    phoneListDiv.appendChild(itemDiv);
+                });
+            }
+        }
+
+        // Delete single phone
+        async function deletePhone(index) {
+            if (confirm('ต้องการลบข้อมูลนี้?')) {
+                const phones = await getStoredPhones();
+                phones.splice(index, 1);
+                await window.storage.set('captured_phones', JSON.stringify(phones), true);
+                loadAdminData();
+            }
+        }
+
+        // Clear all data
+        async function clearAllData() {
+            if (confirm('ต้องการลบข้อมูลทั้งหมด? การกระทำนี้ไม่สามารถย้อนกลับได้!')) {
+                try {
+                    await window.storage.delete('captured_phones', true);
+                    loadAdminData();
+                    alert('✅ ลบข้อมูลทั้งหมดสำเร็จ!');
+                } catch (error) {
+                    alert('❌ เกิดข้อผิดพลาดในการลบข้อมูล');
+                }
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('phone').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitPhone();
+            }
+        });
+
+        // Allow Enter key for admin login
+        document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                adminLogin();
+            }
+        });
+        
+        // Auto-format phone number (display only)
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            // Limit to 10 digits
+            if (value.length > 10) {
+                value = value.substring(0, 10);
+            }
+            
+            // Format with dashes
+            if (value.length > 6) {
+                value = value.substring(0, 3) + '-' + value.substring(3, 6) + '-' + value.substring(6);
+            } else if (value.length > 3) {
+                value = value.substring(0, 3) + '-' + value.substring(3);
+            }
+            
+            e.target.value = value;
+        });
+        
+
+    </script>
+</body>
+</html>
